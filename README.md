@@ -31,12 +31,14 @@ AI エージェントが事故を起こす手前で止めるフックと、友�
 ### [everheim](https://github.com/evar0801/everheim)
 
 <!-- MEDIA:readme-everheim -->
+[![長老が両腕を振りかぶり、地面へ叩きつける](https://raw.githubusercontent.com/evar0801/evar0801.github.io/main/img/everheim-readme.gif)](https://evar0801.github.io/#game)
+<!-- /MEDIA:readme-everheim -->
 
 Unity で作られたゲーム Valheim の mod（C# ／ BepInEx）。ボスの技、魔法、ダンジョン、装備のバランスに手を入れ、友人と遊ぶ専用サーバーで動かしています。
 
 - 地上の重さを直して 27.9fps → 97.0fps、別の回は 25.7fps → 84.2fps（沼の墓の地上・自分の PC の1人ホストで計測。友人の端末では未計測）
 - 新しい版は署名つきでサーバーから届き、ゲームを再起動すると反映される
-- 剣の構えは自分が Unity のエディタで作り、技の動きは自分が決めて AI に打たせている
+- [動画の18本](https://evar0801.github.io/#game)は、企画・動きの指示・判定が自分で、制作は AI に Unity を操作させた。剣の構えだけは自分で作った
 - ゲームを起動しない試験で先に落とし、通し試験は最後に回す
 
 ### [respawnkeeper](https://github.com/evar0801/respawnkeeper)
