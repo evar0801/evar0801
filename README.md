@@ -18,8 +18,8 @@ AI エージェントが事故を起こす手前で止めるフックと、友�
 
 | フック | 止めるもの | 差し戻した数（2026-12-17 時点） |
 |---|---|---|
-| `spawn_gate` | 子エージェントの出しすぎ | 127回（10月4日から） |
-| `brief_gate` | 並行セッションへの依頼文の言い換え | 2,893件のうち1,289件（10月15日から） |
+| `spawn_gate` | 許していない子エージェントの起動 | 127回（10月4日から） |
+| `brief_gate` | 決まりを満たさない依頼文（元の発言の逐語が無い、など） | 2,893件のうち1,289件（10月15日から） |
 | `completion_gate` | 理由のない途中の停止 | 3,544回のうち38回（10月25日から） |
 
 ### [brownie](https://github.com/evar0801/brownie)
@@ -34,23 +34,23 @@ AI エージェントが事故を起こす手前で止めるフックと、友�
 
 Unity で作られたゲーム Valheim の mod（C# ／ BepInEx）。ボスの技、魔法、ダンジョン、装備のバランスに手を入れ、友人と遊ぶ専用サーバーで動かしています。
 
-- 地上の重さを直して 27.9fps → 97.0fps（自分の PC で計測。友人の端末では未計測）
+- 地上の重さを直して 27.9fps → 97.0fps、別の回は 25.7fps → 84.2fps（沼の墓の地上・自分の PC の1人ホストで計測。友人の端末では未計測）
 - 新しい版は署名つきでサーバーから届き、ゲームを再起動すると反映される
 - 剣の構えは自分が Unity のエディタで作り、技の動きは自分が決めて AI に打たせている
 - ゲームを起動しない試験で先に落とし、通し試験は最後に回す
 
 ### [respawnkeeper](https://github.com/evar0801/respawnkeeper)
 
-ゲームサーバーが落ちたら、原因を探し、直せる物だけ直して起こし直す見張り役（PowerShell）。人が止めたサーバーは起こしません。
+ゲームサーバーが落ちたら、原因を探し、直せる物だけ直して起こし直す見張り役（PowerShell）。人が止めたサーバーは起こしません。自動の再起動は設定で入れるまで動かず、実運用で自動修復が動いた実績はまだありません。
 
 ### Minecraft の mod
 
 - [fc8weight](https://github.com/evar0801/fc8weight) 装備の重さと筋力の mod。[設計ログ](https://github.com/evar0801/fc8weight/blob/main/docs/DESIGN_LOG.md)に、捨てた案とその理由を残しています
-- [ShauraDungeonMod](https://github.com/evar0801/ShauraDungeonMod) 約12,000行のダンジョンとボスの mod。ローカル LLM との会話が詰まった理由まで README に書きました
+- [ShauraDungeonMod](https://github.com/evar0801/ShauraDungeonMod) 約12,000行のダンジョンとボスの mod。AI との会話が詰まった理由まで README に書きました
 
 ## セキュリティ
 
-[MCP-IDS](https://github.com/atmatsuda/techc_hack7) は、外の文章に仕込まれた命令に AI エージェントが騙される瞬間を、通信の途中で捕まえるツールです。ハッカソンのチームで作り、実装を担当しました（[コミット履歴](https://github.com/atmatsuda/techc_hack7/commits/main/)）。
+[MCP-IDS](https://github.com/atmatsuda/techc_hack7) は、外の文章に仕込まれた命令に AI エージェントが騙される瞬間を、通信の途中で捕まえるツールです。ハッカソンのチームで実装を受け持ち、AI を使って作りました（[コミット履歴](https://github.com/atmatsuda/techc_hack7/commits/main/)）。
 
 ## 自分について
 
