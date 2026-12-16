@@ -1,92 +1,61 @@
-### evar0801
+# evar0801
 
-Tech.C 1年・スーパーホワイトハッカー専攻。
+AI エージェントが事故を起こす手前で止めるフックと、友人と遊ぶゲームの mod・サーバーを作っています。
+コードは AI（Claude Code）に書かせています。何を作るか、出てきた物の検査、直し方は自分が決めます。
 
-AI（Claude Code）に任せる範囲と任せない範囲を、ルールではなく仕組みで決めて運用しています。
-その上で、友人と遊ぶゲームサーバーの運用と、Minecraft / Valheim の Mod 開発をしています。
+[![事故は、仕組みで止める。](https://raw.githubusercontent.com/evar0801/evar0801.github.io/main/ogp.jpg)](https://evar0801.github.io/)
 
-**作ったものと、その設計判断 → [evar0801.github.io](https://evar0801.github.io/)**
-10分ほどで読める1ページにまとめています。コードより先に、こちらを読んでいただくのが早いです。
+**[ポートフォリオ](https://evar0801.github.io/)** ／ [設計と失敗の記録](https://evar0801.github.io/notes/)
 
-[![筋骨が足りず攻撃がキャンセルされた場面](https://raw.githubusercontent.com/evar0801/evar0801.github.io/main/ogp.jpg)](https://evar0801.github.io/)
+## AI エージェントの関所
 
-<sub>筋骨5のキャラクターが鉄の剣（要求10）を振ろうとした場面。攻撃は発生せず、画面下に警告だけが出る。</sub>
+### [claude-harness](https://github.com/evar0801/claude-harness)
 
----
+[![tests](https://github.com/evar0801/claude-harness/actions/workflows/test.yml/badge.svg)](https://github.com/evar0801/claude-harness/actions/workflows/test.yml)
 
-## いま動かしているもの
+「子エージェントは合計6体まで」と書いておいたのに、Claude は30体を出して5時間の利用枠を使い切りました。
+それから、決まりを文章ではなく、道具を呼ぶ瞬間に走る Python のフックに置き換えています。そのうち9本を公開しました。
 
-| 作品 | 何をするものか | 最初に開くなら |
+| フック | 止めるもの | 差し戻した数（2026-12-17 時点） |
 |---|---|---|
-| **[respawnkeeper](https://github.com/evar0801/respawnkeeper)**<br><sub>PowerShell ／ Windows</sub> | ゲームサーバーが落ちたら、**1回目で原因を特定**し、直せるものだけ直して起こし直す。直せないものは止まって人を待つ。友人の Minecraft サーバーのために作り、Valheim へ広げた | [README](https://github.com/evar0801/respawnkeeper#readme)<br><sub>落ちたとき中で何が起きるか</sub> |
-| **[brownie](https://github.com/evar0801/brownie)**<br><sub>Python ／ git worktree</sub> | 席を外している間、溜めた作業を**作業票1枚＝使い捨ての Claude Code セッション**で進める。司令塔は LLM ではなく Python。外への送信・公開・削除などの線は機械が持つ | [README](https://github.com/evar0801/brownie#readme)<br><sub>なぜ作ったか・一晩の流れ</sub> |
+| `spawn_gate` | 子エージェントの出しすぎ | 127回（10月4日から） |
+| `brief_gate` | 並行セッションへの依頼文の言い換え | 2,893件のうち1,289件（10月15日から） |
+| `completion_gate` | 理由のない途中の停止 | 3,544回のうち38回（10月25日から） |
 
-## 以前に作ったもの
+### [brownie](https://github.com/evar0801/brownie)
 
-リポジトリ全体を読む必要はありません。右の列が、それぞれ一番見せたい場所です。
+席を外している間、溜めた作業を1件ずつ使い捨ての Claude Code セッションで進めます。司令塔は LLM ではなく Python です。
 
-| 作品 | 何をするものか | 最初に開くなら |
-|---|---|---|
-| **[fc8weight](https://github.com/evar0801/fc8weight)**<br><sub>Java ／ Forge 1.20.1</sub> | 装備に重さと筋力要求を足す Mod。武器ごとの「必要筋骨」1つから、**装備できるか・攻撃力・移動速度**の3つを導く | [docs/DESIGN_LOG.md](https://github.com/evar0801/fc8weight/blob/main/docs/DESIGN_LOG.md)<br><sub>捨てた案と、使われなくなったコードの死因まで</sub> |
-| **[ShauraDungeonMod](https://github.com/evar0801/ShauraDungeonMod)**<br><sub>Java ／ 約12,000行</sub> | 専用の異世界とボス戦、感情パラメータによる物語分岐。中心に置いたローカルLLMの会話は**3方向すべてで壁にぶつかり**、その結論まで書いた | [README](https://github.com/evar0801/ShauraDungeonMod#readme)<br><sub>作りたかったものと、詰んだ理由</sub> |
-| **[MCP-IDS](https://github.com/atmatsuda/techc_hack7)**<br><sub>Python ／ ハッカソン</sub> | AI エージェントが外部の文章に仕込まれた命令に騙される瞬間を、**通信を傍受して捕まえる**。実装は自分が担当 | [viewer/index.html](https://github.com/atmatsuda/techc_hack7/blob/main/viewer/index.html)<br><sub>ダウンロードしてブラウザで開くだけのデモ</sub> |
+## ゲームの mod とサーバー
 
-MCP-IDS はチームのリポジトリにあります。実装を誰が書いたかは[コミット履歴](https://github.com/atmatsuda/techc_hack7/commits/main/)で確認できます。
+### [everheim](https://github.com/evar0801/everheim)
 
----
+<!-- MEDIA:readme-everheim -->
 
-## 運用しているもの
+Unity で作られたゲーム Valheim の mod（C# ／ BepInEx）。ボスの技、魔法、ダンジョン、装備のバランスに手を入れ、友人と遊ぶ専用サーバーで動かしています。
 
-約270個の Mod を入れた Forge サーバーを、友人6人が遊べる状態で維持しています。
-上の fc8weight も、そこで実際に動いているものです。
+- 地上の重さを直して 27.9fps → 97.0fps（自分の PC で計測。友人の端末では未計測）
+- 新しい版は署名つきでサーバーから届き、ゲームを再起動すると反映される
+- 剣の構えは自分が Unity のエディタで作り、技の動きは自分が決めて AI に打たせている
+- ゲームを起動しない試験で先に落とし、通し試験は最後に回す
 
-運用の中でぶつかった問題を直すために書いた小さな Mod が、ほかに14個あります。
-他の Mod が想定外の動きをしたときは、**そのファイルを一切書き換えず、Mixin と Forge のイベントだけで挙動を差し替える**という同じやり方で通しました。
+### [respawnkeeper](https://github.com/evar0801/respawnkeeper)
 
-<details>
-<summary>自作 companion mod（14個）</summary>
+ゲームサーバーが落ちたら、原因を探し、直せる物だけ直して起こし直す見張り役（PowerShell）。人が止めたサーバーは起こしません。
 
-<br>
+### Minecraft の mod
 
-| mod | 内容 |
-|---|---|
-| `epicfight_stamina_attack` | EpicFight の通常攻撃でスタミナを消費させ、不足時は攻撃をキャンセル |
-| `wom_weapon_damage` | Weapons of Miracles 固有武器のダメージバランス調整（jar 非改変） |
-| `cataclysm_dungeoneye_shim` | Cataclysm のクラス移動に伴う互換シム。旧パッケージ名を復元して依存 mod を救済 |
-| `bu_armor_buff` | Bosses Unleashed の防具防御力を Mixin で底上げ |
-| `fc8cataweapons` | Cataclysm 近接武器のダメージを進行段階別に再調整 |
-| `fc8tomagic` | Traveloptics echo curio のバランス調整（マナ消費・耐久の仕様変更） |
-| `fc8stance` | EpicFight 向け DawnCraft 風スタンス切替（攻撃/防御・熱量ループ） |
-| `epicskillsfix` | epicskills の tick 処理の NPE クラッシュを止める companion soft-fork |
-| `fc8kit` | PST 機動力サージのキーバインド等の小改善 |
-| `fc8relickeep` | Curios アイテムを死亡時も装備維持（Corpse mod 非対応環境向け） |
-| `fc8bossdmg` | 追跡対象ボスの全ダメージを config 倍率でスケーリング |
-| `fc8efnvfx` | EpicFight Nightfall のクライアント専用 VFX をサーバーで無効化し、Dist クラッシュを解消 |
-| `fc8vanillanerf` | EpicFight 戦闘モード外のバニラ近接ダメージを大幅減衰させる DawnCraft 風ナーフ |
-| `fc8sculkfix` | Sculk Sickness のレンダリング判定にある演算子優先順位バグを修正 |
+- [fc8weight](https://github.com/evar0801/fc8weight) 装備の重さと筋力の mod。[設計ログ](https://github.com/evar0801/fc8weight/blob/main/docs/DESIGN_LOG.md)に、捨てた案とその理由を残しています
+- [ShauraDungeonMod](https://github.com/evar0801/ShauraDungeonMod) 約12,000行のダンジョンとボスの mod。ローカル LLM との会話が詰まった理由まで README に書きました
 
-</details>
+## セキュリティ
 
----
+[MCP-IDS](https://github.com/atmatsuda/techc_hack7) は、外の文章に仕込まれた命令に AI エージェントが騙される瞬間を、通信の途中で捕まえるツールです。ハッカソンのチームで作り、実装を担当しました（[コミット履歴](https://github.com/atmatsuda/techc_hack7/commits/main/)）。
 
-## 進め方 — AI が書いたコードに、自分が何をしているか
+## 自分について
 
-プログラミングを本格的に始めたのは最近ですが、Java も Python も **AI と一緒になら書ける**段階です。
-AI が出すコードは動きはしますが、**そのまま使うと冗長になり、あとで直せなくなります。**
-自分が実際に手を入れているのは、次の3つです。
+Tech.C.（4年制）1年、スーパーホワイトハッカー専攻。SRE を目指しています。
 
-| | 具体例 |
-|---|---|
-| **構造を作り直す** | 移動速度のペナルティが6系統あり、それぞれに上限が付いていた。掛け算で合成されるため **6つ同時に効くと実質停止**すると分かり、「合成してから1回だけ上限を掛ける」形に作り直した（[fc8weight](https://github.com/evar0801/fc8weight)） |
-| **判定のしかたを変える** | 攻撃力ボーナスの実装で **バニラのツルハシが「誰も装備できない攻撃力30の武器」**になった。「しきい値で道具と武器を分ける」案は、鉄のツルハシが閾値と同値だと分かった時点で捨て、**型で判定する方式**に切り替えた |
-| **AI に渡す前提を管理する** | 各プロジェクトに `CLAUDE.md`（前提・禁止事項）と `DECISIONS.md`（判断ログ）を置き、AI に渡す文脈を明文化。**採用した案だけでなく、捨てた案と、使われなくなったコードがなぜ死んだのか**まで残す |
+白紙から自分でコードを書く力は、まだ弱いです。AI が書いた物について「何か・なぜ選んだか・他と比べてどうか・どこで壊れるか」に答えられるまでは、完成にしないと決めて練習しています。
 
-**サーバーログ解析 API**（非公開）は、**AI に実装コードを書かせないルール**で始めました。
-Mod 開発で環境構築まで AI に任せ、自分の理解が追いつかない部分が残ったためです。
-ただ、提出の期限に間に合わず、自分の判断でそのルールを外して AI に実装させました。
-理解が進んだからではなく間に合わなかったから外した、という経緯も判断ログに残しています。
-
----
-
-指摘・改善提案は各リポジトリの Issue で歓迎します。
-kazu.evar81@gmail.com
+指摘や提案は、各リポジトリの Issue へどうぞ。
