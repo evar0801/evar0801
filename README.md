@@ -1,30 +1,11 @@
 # evar0801
 
-AI エージェントが事故を起こす手前で止めるフックと、友人と遊ぶゲームの mod・サーバーを作っています。
+専門学校（Tech.C.）の1年生です。友人と遊ぶゲームサーバーを、AI を動かして作り、直し、運用しています。
+
+いちばん時間をかけているのは、Valheim の mod **[Everheim](https://github.com/evar0801/everheim)** です。3か月で C# 約16万行、非公開の元リポジトリで 677 コミットになりました（[週ごとの記録](https://github.com/evar0801/everheim/blob/main/docs/DEVLOG.md)）。
 コードは AI（Claude Code）に書かせています。何を作るか、出てきた物の検査、直し方は自分が決めます。
 
-[![事故は、仕組みで止める。](https://raw.githubusercontent.com/evar0801/evar0801.github.io/main/ogp.jpg)](https://evar0801.github.io/)
-
-**[ポートフォリオ](https://evar0801.github.io/)** ／ [設計と失敗の記録](https://evar0801.github.io/notes/)
-
-## AI エージェントの関所
-
-### [claude-harness](https://github.com/evar0801/claude-harness)
-
-[![tests](https://github.com/evar0801/claude-harness/actions/workflows/test.yml/badge.svg)](https://github.com/evar0801/claude-harness/actions/workflows/test.yml)
-
-「子エージェントは合計6体まで」と書いておいたのに、Claude は30体を出して5時間の利用枠を使い切りました。
-それから、決まりを文章ではなく、道具を呼ぶ瞬間に走る Python のフックに置き換えています。そのうち9本を公開しました。
-
-| フック | 止めるもの | 差し戻した数（2026-12-17 時点） |
-|---|---|---|
-| `spawn_gate` | 許していない子エージェントの起動 | 127回（10月4日から） |
-| `brief_gate` | 決まりを満たさない依頼文（元の発言の逐語が無い、など） | 2,893件のうち1,289件（10月15日から） |
-| `completion_gate` | 理由のない途中の停止 | 3,544回のうち38回（10月25日から） |
-
-### [brownie](https://github.com/evar0801/brownie)
-
-席を外している間、溜めた作業を1件ずつ使い捨ての Claude Code セッションで進めます。司令塔は LLM ではなく Python です。
+**[ポートフォリオ](https://evar0801.github.io/)** ／ [直した不具合の例](https://github.com/evar0801/everheim/blob/main/docs/CASES.md) ／ [設計と失敗の記録](https://evar0801.github.io/notes/)
 
 ## ゲームの mod とサーバー
 
@@ -51,6 +32,25 @@ Unity で作られたゲーム Valheim の mod（C# ／ BepInEx）。ボスの�
 
 - [fc8weight](https://github.com/evar0801/fc8weight) 装備の重さと筋力の mod。[設計ログ](https://github.com/evar0801/fc8weight/blob/main/docs/DESIGN_LOG.md)に、捨てた案とその理由を残しています
 - [ShauraDungeonMod](https://github.com/evar0801/ShauraDungeonMod) 約12,000行のダンジョンとボスの mod。AI との会話が詰まった理由まで README に書きました
+
+## AI エージェントの関所
+
+### [claude-harness](https://github.com/evar0801/claude-harness)
+
+[![tests](https://github.com/evar0801/claude-harness/actions/workflows/test.yml/badge.svg)](https://github.com/evar0801/claude-harness/actions/workflows/test.yml)
+
+「子エージェントは合計6体まで」と書いておいたのに、Claude は30体を出して5時間の利用枠を使い切りました。
+それから、決まりを文章ではなく、道具を呼ぶ瞬間に走る Python のフックに置き換えています。そのうち9本を公開しました。
+
+| フック | 止めるもの | 差し戻した数（2026-12-17 時点） |
+|---|---|---|
+| `spawn_gate` | 許していない子エージェントの起動 | 127回（10月4日から） |
+| `brief_gate` | 決まりを満たさない依頼文（元の発言の逐語が無い、など） | 2,893件のうち1,289件（10月15日から） |
+| `completion_gate` | 理由のない途中の停止 | 3,544回のうち38回（10月25日から） |
+
+### [brownie](https://github.com/evar0801/brownie)
+
+席を外している間、溜めた作業を1件ずつ使い捨ての Claude Code セッションで進めます。司令塔は LLM ではなく Python です。
 
 ## セキュリティ
 
